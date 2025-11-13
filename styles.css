@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Merriweather:wght@300;400;700&display=swap');
+
+body {
+    font-family: 'Merriweather', serif;
+    background: linear-gradient(to bottom, #ffecd2 0%, #fcb69f 100%);
+    color: #5a3e2b;
+    overflow-x: hidden;
+}
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.text-content {
+    max-width: 600px;
+    text-align: center;
+    margin: 20px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    color: #8b4513;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    font-weight: 700;
+}
+
+h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #a0522d;
+    font-weight: 700;
+}
+
+p {
+    font-size: 1.3em;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #654321
+}
+
+.image-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s ease-out;
+}
+
+.image-container.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.image-container img {
+    max-width: 900px;
+    width: 90%;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    border: 8px solid #fff;
+}
+
+.falling-leaves {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.leaf {
+    position: absolute;
+    font-size: 2em;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+.pumpkin-field {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    overflow: visible;
+}
+
+.pumpkin {
+    position: absolute;
+    font-size: 2rem;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    animation:
+        explode 1.2s ease-out,
+        fadeOut 1.5s ease-out 1.5s forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translateY(100px) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(var(--rotation));
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(0) scale(1) rotate(var(--rotation));
+    }
+}
+
+.hearts {
+    position: absolute;
+    font-size: 2em;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
