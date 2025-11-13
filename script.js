@@ -32,46 +32,51 @@ document.querySelectorAll('.image-container').forEach(img => {
     observer.observe(img)
 });
 
+// Pumpkin explosion
 const field = document.getElementById('pumpkinField');
 const sentinel = document.getElementById('bottom-sentinel');
 
-function explodePumpkins(count = 24) {
-  const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
-  const vh = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
-
+function explodePumpkins(count = 30) {
+  console.log('Exploding pumpkins!'); // Debug log
+  
   for (let i = 0; i < count; i++) {
     const el = document.createElement('span');
     el.className = 'pumpkin';
     el.textContent = '🎃';
 
-    const x = Math.random() * vw;
-    const y = vh - 80 + Math.random() * 40;
+    // Random position across the screen
+    const x = Math.random() * 100; // percentage
+    const y = Math.random() * 80 + 10; // 10% to 90% from top
     const rot = (Math.random() * 720 - 360).toFixed(1);
 
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
+    el.style.left = `${x}%`;
+    el.style.top = `${y}%`;
     el.style.setProperty('--rotation', `${rot}deg`);
-    el.style.fontSize = `${1.4 + Math.random() * 1.6}rem`;
+    el.style.fontSize = `${2 + Math.random() * 3}rem`; // 2-5rem
 
     field.appendChild(el);
-    el.addEventListener('animationend', () => el.remove(), { once: true });
+    
+    // Remove after animation completes
+    setTimeout(() => el.remove(), 3000);
   }
 }
 
+// Trigger when sentinel comes into view
 const io = new IntersectionObserver(
   (entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) explodePumpkins();
+      if (e.isIntersecting) {
+        console.log('Sentinel visible!'); // Debug log
+        explodePumpkins();
+      }
     });
   },
-  { root: null, threshold: 0.5 }
+  { root: null, threshold: 0.1 }
 );
 
-io.observe(sentinel);
-
-window.addEventListener('scroll', () => {
-  const atBottom =
-    window.innerHeight + window.scrollY >=
-    Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - 2;
-  if (atBottom) explodePumpkins(12);
-});
+if (sentinel) {
+  io.observe(sentinel);
+  console.log('Observer attached to sentinel'); // Debug log
+} else {
+  console.log('Sentinel not found!'); // Debug log
+}
